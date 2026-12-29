@@ -15,6 +15,9 @@ import ServiceManagement
   var chipLevels: Levels { didSet { store(chipLevels, "chipLevels"); grade() } }
   var fanLevels: Levels { didSet { store(fanLevels, "fanLevels"); grade() } }
 
+  /// For people who want no color anywhere.
+  var noColors: Bool { didSet { UserDefaults.standard.set(noColors, forKey: "noColors"); changed?() } }
+
   @ObservationIgnored var changed: (() -> Void)?
   @ObservationIgnored private let link = HelperLink()
   @ObservationIgnored private lazy var hardware = Hardware()
@@ -30,6 +33,7 @@ import ServiceManagement
     selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.mrCool.id
     chipLevels = Self.load("chipLevels") ?? .chip
     fanLevels = Self.load("fanLevels") ?? .fan
+    noColors = UserDefaults.standard.bool(forKey: "noColors")
     link.onStatus = { [weak self] in self?.receive($0) }
     link.onLost = { [weak self] in
       self?.misses += 1

@@ -8,9 +8,18 @@
 	<key>CFBundleExecutable</key><string>Fantastic</string>
 	<key>CFBundleIconFile</key><string>Fantastic</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
-	<key>CFBundleShortVersionString</key><string>0.1.0</string>
+	<key>CFBundleShortVersionString</key><string>1.0.0</string>
 	<key>CFBundleVersion</key><string>1</string>
 	<key>LSMinimumSystemVersion</key><string>14.0</string>
 	<key>LSUIElement</key><true/>
+	<key>CFBundleURLTypes</key><array><dict>
+		<key>CFBundleURLName</key><string>com.cesar.Fantastic</string>
+		<key>CFBundleURLSchemes</key><array><string>fantastic</string></array>
+	</dict></array>
+	<key>SUFeedURL</key><string>https://github.com/cesarnml/fantastic/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key><string>NGdJD0rFFuG4LiWDeaXBS8yL1bwh9jP8GWcW6rThvUw=</string>
+	<key>SUEnableAutomaticChecks</key><true/>
+	<key>SUAllowsAutomaticUpdates</key><false/>
+	<key>SUScheduledCheckInterval</key><integer>86400</integer>
 </dict>
 </plist>

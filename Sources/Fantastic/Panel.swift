@@ -3,15 +3,18 @@ import SwiftUI
 
 struct Panel: View {
   @Environment(Model.self) private var model
+  @Environment(Shortcuts.self) private var shortcuts
+  @Environment(Updates.self) private var updates
   let openSettings: () -> Void
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       readings
-      if model.needsHelper { permission } else if model.helperIsSilent { silent } else if let text = problem { Text(text).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
+      if model.needsHelper { permission } else if model.helperIsSilent { silent } else if let text = problem { Text(text).font(.callout).foregroundStyle(model.noColors ? .primary : Color.orange).fixedSize(horizontal: false, vertical: true) }
       Divider()
       presets
       Divider()
+      if let version = updates.ready { Button("Install Fantastic \(version)") { updates.check() }.buttonStyle(.borderedProminent) }
       HStack {
         Button("Settings…", action: openSettings)
         Spacer()
@@ -21,7 +24,7 @@ struct Panel: View {
       .foregroundStyle(.secondary)
     }
     .padding(16)
-    .frame(width: 290)
+    .frame(width: 310)
   }
 
   private var readings: some View {
@@ -29,14 +32,14 @@ struct Panel: View {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
         Text(model.status.chip.map { "\(Int($0))°" } ?? "–")
           .font(.system(size: 44, weight: .semibold, design: .rounded)).monospacedDigit()
-          .foregroundStyle(model.chipLevel.color)
+          .foregroundStyle(color(model.chipLevel))
           .contentTransition(.numericText())
         VStack(alignment: .leading, spacing: 1) {
           Text(model.chipLevel.word).font(.headline)
           Text(split).font(.caption).foregroundStyle(.secondary).monospacedDigit()
         }
         Spacer()
-        Blades(rpm: model.status.rpm ?? 0, tail: Tail(model.selected))
+        Blades(rpm: model.status.rpm ?? 0, tail: Tail(model.selected), noColors: model.noColors)
       }
       ForEach(Array(model.status.fans.enumerated()), id: \.offset) { i, fan in
         row(model.status.fans.count == 2 ? ["Left fan", "Right fan"][i] : "Fan \(i + 1)", fan.rpm < 100 ? "Off" : "\(Int(fan.rpm)) RPM", .normal)
@@ -44,6 +47,8 @@ struct Panel: View {
       if let battery = model.status.battery { row("Battery", "\(Int(battery))°C", model.batteryLevel) }
     }
   }
+
+  private func color(_ level: Level) -> Color { model.noColors ? .primary : level.color }
 
   private var split: String {
     [model.status.cpu.map { "CPU \(Int($0))°" }, model.status.gpu.map { "GPU \(Int($0))°" }].compactMap { $0 }.joined(separator: "  ")
@@ -53,7 +58,7 @@ struct Panel: View {
     HStack {
       Text(name).foregroundStyle(.secondary)
       Spacer()
-      Text(value).monospacedDigit().foregroundStyle(level.color)
+      Text(value).monospacedDigit().foregroundStyle(color(level))
     }
     .font(.callout)
   }
@@ -70,7 +75,7 @@ struct Panel: View {
   private var silent: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("Fantastic's fan helper isn't answering, so macOS is running the fans.")
-        .font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+        .font(.callout).foregroundStyle(model.noColors ? .primary : Color.orange).fixedSize(horizontal: false, vertical: true)
       Button("Restart the fan helper") { model.repairHelper() }
     }
   }
@@ -89,7 +94,7 @@ struct Panel: View {
   private var presets: some View {
     VStack(alignment: .leading, spacing: 2) {
       ForEach(Preset.all) { preset in
-        PresetRow(preset: preset, isOn: preset.id == model.selected.id) { model.select(preset) }
+        PresetRow(preset: preset, isOn: preset.id == model.selected.id, keys: shortcuts.text(preset), color: model.noColors ? .primary : Tail(preset).color) { model.select(preset) }
       }
     }
   }
@@ -98,19 +103,21 @@ struct Panel: View {
 private struct PresetRow: View {
   let preset: Preset
   let isOn: Bool
+  let keys: String?
+  let color: Color
   let select: () -> Void
   @State private var hover = false
 
   var body: some View {
     Button(action: select) {
       HStack(spacing: 8) {
-        TailIcon(tail: Tail(preset)).fill(isOn ? AnyShapeStyle(Tail(preset).color) : AnyShapeStyle(.secondary)).frame(width: 24, height: 24)
+        TailIcon(tail: Tail(preset)).fill(isOn ? AnyShapeStyle(color) : AnyShapeStyle(.secondary)).frame(width: 24, height: 24)
         VStack(alignment: .leading, spacing: 1) {
           Text(preset.name)
           Text(preset.summary).font(.caption).foregroundStyle(.secondary)
         }
         Spacer(minLength: 0)
-        if isOn { Image(systemName: "checkmark").font(.callout.weight(.semibold)).foregroundStyle(.secondary) }
+        if let keys { Text(keys).font(.callout).foregroundStyle(.secondary) }
       }
       .contentShape(Rectangle())
     }
@@ -118,6 +125,7 @@ private struct PresetRow: View {
     .accessibilityAddTraits(isOn ? .isSelected : [])
     .padding(.horizontal, 6).padding(.vertical, 5)
     .background(hover ? AnyShapeStyle(.quaternary.opacity(0.5)) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 7))
+    .background(isOn ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 7))
     .onHover { hover = $0 }
   }
 }
@@ -125,7 +133,7 @@ private struct PresetRow: View {
 extension Preset {
   var summary: String {
     switch id {
-    case "max": "Full speed, all the time. Loud."
+    case "max": "Full blast, 24/7. Loud."
     case "letItBurn": "Apple's way: quiet first, cool later."
     default: "Starts early. Full power at 70°."
     }
@@ -136,11 +144,12 @@ extension Preset {
 private struct Blades: View {
   let rpm: Double
   let tail: Tail
+  let noColors: Bool
   @Environment(\.accessibilityReduceMotion) private var still
 
   var body: some View {
     TimelineView(.animation(minimumInterval: 1 / 30, paused: still || rpm < 100)) { t in
-      TailFan(on: tail).frame(width: 52, height: 52)
+      TailFan(on: tail, color: noColors ? .primary : tail.color).frame(width: 52, height: 52)
         .rotationEffect(.degrees(still || rpm < 100 ? 0 : (t.date.timeIntervalSinceReferenceDate * rpm / 10).truncatingRemainder(dividingBy: 360)))
     }
     .accessibilityHidden(true)
@@ -149,11 +158,26 @@ private struct Blades: View {
 
 struct SettingsView: View {
   @Environment(Model.self) private var model
+  @Environment(Shortcuts.self) private var shortcuts
+  @Environment(Updates.self) private var updates
 
   var body: some View {
     @Bindable var model = model
+    @Bindable var shortcuts = shortcuts
+    @Bindable var updates = updates
     Form {
       Toggle("Open at login", isOn: $model.opensAtLogin)
+      Section("Keyboard shortcuts") {
+        Toggle("Switch modes from any app", isOn: $shortcuts.enabled)
+        ForEach(Preset.all) { ShortcutField(preset: $0, shortcuts: shortcuts) }.disabled(!shortcuts.enabled)
+        if !shortcuts.areStandard { Button("Reset shortcuts") { shortcuts.reset() } }
+      }
+      Section("Updates") {
+        Toggle("Look for a new version every day", isOn: $updates.automatic)
+        Button("Check now") { updates.check() }
+      }
+      Section("Colors") { Toggle("No colors", isOn: $model.noColors) }
+      if !model.noColors {
       Section("Chip temperature colors") { levels($model.chipLevels, "°C", 30...100) }
       Section("Fan speed colors, as a share of top speed") { levels($model.fanLevels, "%", 10...100) }
       Button("Reset colors") {
@@ -161,6 +185,7 @@ struct SettingsView: View {
         model.fanLevels = .fan
       }
       .disabled(model.chipLevels == .chip && model.fanLevels == .fan)
+      }
     }
     .formStyle(.grouped)
     .frame(width: 380)

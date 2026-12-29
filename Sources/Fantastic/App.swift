@@ -14,6 +14,9 @@ import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   private let model = Model()
+  private let shortcuts = Shortcuts()
+  private let updates = Updates()
+  private let message = Message()
   private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   private let popover = NSPopover()
   private var settings: NSWindow?
@@ -29,7 +32,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     popover.delegate = self
     model.changed = { [weak self] in self?.draw() }
     draw()
+    shortcuts.pressed = { [weak self] preset in
+      guard let self else { return }
+      self.model.select(preset)
+      self.message.show(preset, color: self.model.noColors ? .primary : Tail(preset).color, note: self.model.needsHelper ? "Turn on fan control in Fantastic first" : nil)
+    }
+    shortcuts.update()
+    updates.start()
     if model.needsHelper { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.toggle() } }  // once the menu bar has placed the icon
+  }
+
+  /// fantastic://cool, max or burn, from Raycast or anything else that opens links.
+  func application(_ application: NSApplication, open urls: [URL]) {
+    if let preset = urls.compactMap(Preset.init(link:)).last { model.select(preset) }
   }
 
   func applicationWillTerminate(_ notification: Notification) { model.shutDown() }
@@ -39,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     guard let button = item.button else { return }
     let tail = Tail(model.selected)
     if tail != shownTail {
-      button.image = Tail.menuBarImage(tail)
+      button.image = tail.menuBarImage
       button.imagePosition = .imageLeading
       shownTail = tail
     }
@@ -54,7 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
       var a: [NSAttributedString.Key: Any] = [
         .font: NSFont.monospacedDigitSystemFont(ofSize: 9.5, weight: .semibold), .paragraphStyle: style, .baselineOffset: -4.5,
       ]
-      if let c = level.nsColor { a[.foregroundColor] = c }
+      if !model.noColors, let c = level.nsColor { a[.foregroundColor] = c }
       return NSAttributedString(string: text, attributes: a)
     }
     let title = NSMutableAttributedString(attributedString: line(top + "\n", model.chipLevel))
@@ -68,7 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     guard let button = item.button else { return }
     model.refreshAccess()
     // Built fresh and thrown away on close, so nothing is drawn while it's shut.
-    popover.contentViewController = NSHostingController(rootView: Panel(openSettings: { [weak self] in self?.openSettings() }).environment(model))
+    popover.contentViewController = NSHostingController(rootView: Panel(openSettings: { [weak self] in self?.openSettings() }).environment(model).environment(shortcuts).environment(updates))
     popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
     NSApp.activate()
     popover.contentViewController?.view.window?.makeKey()
@@ -79,7 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   private func openSettings() {
     popover.performClose(nil)
     if settings == nil {
-      let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView().environment(model)))
+      let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView().environment(model).environment(shortcuts).environment(updates)))
       w.title = "Fantastic Settings"
       w.styleMask = [.titled, .closable]
       w.isReleasedWhenClosed = false
