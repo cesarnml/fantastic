@@ -34,14 +34,14 @@ final class FanCoreTests: XCTestCase {
     }
   }
 
-  func testMrCoolIsSilentUpTo52() {
+  func testMrFantasticIsSilentUpTo52() {
     for t in stride(from: 40.0, through: 52, by: 1) {
-      XCTAssertLessThanOrEqual(Preset.mrCool.curve!.speed(at: t, max: 4296), 2200)
+      XCTAssertLessThanOrEqual(Preset.mrFantastic.curve!.speed(at: t, max: 4296), 2200)
     }
   }
 
-  func testMrCoolGivesEverythingAt70() {
-    let curve = Preset.mrCool.curve!
+  func testMrFantasticGivesEverythingAt70() {
+    let curve = Preset.mrFantastic.curve!
     for top in maxima {
       XCTAssertEqual(curve.speed(at: 70, max: top), top)
       XCTAssertGreaterThan(curve.speed(at: 65, max: top), 3600)
@@ -88,11 +88,11 @@ final class FanCoreTests: XCTestCase {
 
   func testKeepsApplesSpeedFromTakeoverUntilClearlyCooler() {
     var p = FanPolicy()
-    run(&p, .mrCool, chip: 70, from: 0, seconds: 60, apple: [2500, 2600])
+    run(&p, .mrFantastic, chip: 70, from: 0, seconds: 60, apple: [2500, 2600])
     // While we hold the fans, the targets we read back are our own.
-    guard case .hold(let near) = run(&p, .mrCool, chip: 62, from: 62, seconds: 200) else { return XCTFail() }
+    guard case .hold(let near) = run(&p, .mrFantastic, chip: 62, from: 62, seconds: 200) else { return XCTFail() }
     XCTAssertGreaterThanOrEqual(near[0], 2500)
-    guard case .hold(let cool) = run(&p, .mrCool, chip: 47, from: 264, seconds: 200) else { return XCTFail() }
+    guard case .hold(let cool) = run(&p, .mrFantastic, chip: 47, from: 264, seconds: 200) else { return XCTFail() }
     XCTAssertLessThan(cool[0], 2500)
   }
 
@@ -109,7 +109,7 @@ final class FanCoreTests: XCTestCase {
     var p = FanPolicy()
     var last: Double?
     for t in stride(from: 0.0, through: 400, by: 2) {
-      let d = p.decide(.init(chip: t < 100 ? 74 : 50, appleTargets: [0, 0], maxima: maxima), curve: Preset.mrCool.curve, now: t)
+      let d = p.decide(.init(chip: t < 100 ? 74 : 50, appleTargets: [0, 0], maxima: maxima), curve: Preset.mrFantastic.curve, now: t)
       guard case .hold(let v) = d else { continue }
       if let last { XCTAssertLessThanOrEqual(v[0] - last, 850); XCTAssertLessThanOrEqual(last - v[0], 150) }
       last = v[0]

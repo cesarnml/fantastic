@@ -6,8 +6,8 @@ import Observation
 import SwiftUI
 
 extension Preset {
-  /// fantastic://cool, fantastic://max and fantastic://burn
-  var link: String { ["max": "max", "letItBurn": "burn"][id] ?? "cool" }
+  /// fantastic://fantastic, fantastic://max and fantastic://burn
+  var link: String { ["max": "max", "letItBurn": "burn"][id] ?? "fantastic" }
   init?(link url: URL) {
     guard url.scheme == "fantastic", let p = Preset.all.first(where: { $0.link == url.host()?.lowercased() }) else { return nil }
     self = p
@@ -23,7 +23,7 @@ struct Shortcut: Codable, Equatable {
     let (code, key) = switch preset.id {
     case Preset.max.id: (kVK_ANSI_M, "M")
     case Preset.letItBurn.id: (kVK_ANSI_B, "B")
-    default: (kVK_ANSI_C, "C")
+    default: (kVK_ANSI_F, "F")
     }
     return Shortcut(code: UInt32(code), modifiers: UInt32(controlKey | optionKey | cmdKey), key: key)
   }

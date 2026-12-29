@@ -1,7 +1,7 @@
 // The fan. It spins up and down like a real one, and its wind leans on the headline.
 const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
 const says = {
-  cool: 'Mr. Cool starts early and gives full power at 70°.',
+  cool: 'Mr. Fantastic starts early and gives full power at 70°.',
   max: 'Shake It to the MAX is full blast, 24/7. Loud.',
   burn: 'Let It Burn is Apple’s way: quiet first, cool later.',
 };

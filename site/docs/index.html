@@ -53,17 +53,17 @@
 <p>To have Fantastic there every time you log in, open Settings and tick Open at login.</p></section>
 <section id="modes"><h2>The three modes</h2>
 <table class="tails"><tbody>
-<tr><td><svg aria-hidden="true"><use href="#cool"/></svg></td><td><b>Mr. Cool</b> Starts the fans when the chip reaches 45°, speeds up as it gets warmer, and gives full power at 70°. This is the mode you start with.</td></tr>
+<tr><td><svg aria-hidden="true"><use href="#cool"/></svg></td><td><b>Mr. Fantastic</b> Starts the fans when the chip reaches 45°, speeds up as it gets warmer, and gives full power at 70°. This is the mode you start with.</td></tr>
 <tr><td><svg aria-hidden="true"><use href="#max"/></svg></td><td><b>Shake It to the MAX</b> Full blast, 24/7. Loud.</td></tr>
 <tr><td><svg aria-hidden="true"><use href="#burn"/></svg></td><td><b>Let It Burn</b> Apple’s way: quiet first, cool later. macOS runs the fans, and Fantastic only shows you the numbers.</td></tr>
 </tbody></table>
-<h3>Mr. Cool in numbers</h3>
+<h3>Mr. Fantastic in numbers</h3>
 <table><tbody><tr><td>45°</td><td>1,700 RPM</td></tr><tr><td>52°</td><td>2,200 RPM</td></tr><tr><td>60°</td><td>3,200 RPM</td></tr><tr><td>70° and up</td><td>Full speed</td></tr></tbody></table>
 <p>In between, the speed climbs evenly.</p></section>
 <section id="menubar"><h2>What the menu bar shows</h2>
 <p>The tail is your mode. The top number is the chip’s temperature: the CPU’s or the graphics’ average, whichever is hotter. The bottom number is your fan speed in RPM, or “off”.</p></section>
 <section id="shortcuts"><h2>Keyboard shortcuts</h2>
-<table><tbody><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd></td><td>Mr. Cool</td></tr><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd></td><td>Shake It to the MAX</td></tr><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd></td><td>Let It Burn</td></tr></tbody></table>
+<table><tbody><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>F</kbd></td><td>Mr. Fantastic</td></tr><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd></td><td>Shake It to the MAX</td></tr><tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd></td><td>Let It Burn</td></tr></tbody></table>
 <p>The shortcuts work in every app. A message near the bottom of your screen tells you which mode is on.</p>
 <p>To change one, open Settings, click it, and press the new keys. To turn them all off, untick Switch modes from any app.</p></section>
 <section id="raycast"><h2>Raycast</h2>
@@ -74,10 +74,10 @@
 <li>In Raycast’s settings, open Extensions, click +, and pick Add Script Directory.</li>
 <li>Choose the <code>raycast</code> folder.</li>
 </ol>
-<p>Now type “Mr. Cool” in Raycast.</p></section>
+<p>Now type “Mr. Fantastic” in Raycast.</p></section>
 <section id="links"><h2>Links for scripts</h2>
 <p>Each mode has a link, so anything that can open one can switch modes. If Fantastic isn’t open, the link opens it.</p>
-<pre><code>open -g fantastic://cool
+<pre><code>open -g fantastic://fantastic
 open -g fantastic://max
 open -g fantastic://burn</code></pre></section>
 <section id="colors"><h2>Colors</h2>
@@ -97,7 +97,7 @@ open -g fantastic://burn</code></pre></section>
 <p>Only an administrator can move a Mac’s fans, so Fantastic has a small helper that macOS runs with those rights. The helper takes orders only from Fantastic.</p>
 <p>Fantastic goes online by itself only to look for updates. It has no account. <a href="https://github.com/cesarnml/fantastic">The code is open</a> if you’d like to check.</p></section>
 <section id="help"><h2>If something’s off</h2>
-<h3>The fans don’t start</h3><p>In Mr. Cool, they start at 45°. If the chip is warmer than that, open Fantastic’s panel. It tells you what’s missing.</p>
+<h3>The fans don’t start</h3><p>In Mr. Fantastic, they start at 45°. If the chip is warmer than that, open Fantastic’s panel. It tells you what’s missing.</p>
 <h3>“Another app is running the fans”</h3><p>Quit the other fan app, such as Macs Fan Control. Fantastic takes over by itself.</p>
 <h3>“Fantastic’s fan helper isn’t answering”</h3><p>Click Restart the fan helper. If macOS asks, turn on Fantastic in Login Items again.</p>
 <h3>A shortcut does nothing</h3><p>Another app may be using the same keys. Pick different ones in Settings.</p>

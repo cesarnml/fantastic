@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     if model.needsHelper { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.toggle() } }  // once the menu bar has placed the icon
   }
 
-  /// fantastic://cool, max or burn, from Raycast or anything else that opens links.
+  /// fantastic://fantastic, max or burn, from Raycast or anything else that opens links.
   func application(_ application: NSApplication, open urls: [URL]) {
     if let preset = urls.compactMap(Preset.init(link:)).last { model.select(preset) }
   }

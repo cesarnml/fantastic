@@ -23,14 +23,14 @@ import ServiceManagement
   @ObservationIgnored private lazy var hardware = Hardware()
   @ObservationIgnored private var timer: Timer?
 
-  var selected: Preset { Preset.all.first { $0.id == selectedID } ?? .mrCool }
+  var selected: Preset { Preset.all.first { $0.id == selectedID } ?? .mrFantastic }
   /// macOS allows the helper, but it hasn't answered several times in a row.
   var helperIsSilent: Bool { selected.curve != nil && access == .ready && misses >= 3 }
   /// The chosen preset needs the helper, and macOS hasn't allowed it yet.
   var needsHelper: Bool { selected.curve != nil && access != .ready }
 
   init() {
-    selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.mrCool.id
+    selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.mrFantastic.id
     chipLevels = Self.load("chipLevels") ?? .chip
     fanLevels = Self.load("fanLevels") ?? .fan
     noColors = UserDefaults.standard.bool(forKey: "noColors")

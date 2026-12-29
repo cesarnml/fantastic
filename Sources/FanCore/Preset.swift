@@ -71,9 +71,9 @@ public struct Preset: Equatable, Identifiable, Sendable {
   }
 
   /// Fast enough to stay cool, silent at first: Cesar can't hear 2200 RPM.
-  public static let mrCool = Preset(id: "mrCool", name: "Mr. Cool", curve: Curve([.init(45, 1700), .init(52, 2200), .init(60, 3200), .init(70, 20_000)]))
+  public static let mrFantastic = Preset(id: "mrFantastic", name: "Mr. Fantastic", curve: Curve([.init(45, 1700), .init(52, 2200), .init(60, 3200), .init(70, 20_000)]))
   public static let max = Preset(id: "max", name: "Shake It to the MAX", curve: Curve([.init(0, 20_000)]))
   public static let letItBurn = Preset(id: "letItBurn", name: "Let It Burn", curve: nil)
   /// The whole choice. There are no custom presets, on purpose.
-  public static let all = [mrCool, max, letItBurn]
+  public static let all = [mrFantastic, max, letItBurn]
 }

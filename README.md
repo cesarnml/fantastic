@@ -9,7 +9,7 @@
 
 I kept the CPU and graphics busy on my 16-inch MacBook Pro, and macOS left the fans off until the chip reached 87°C. Fantastic starts them earlier. It lives in your menu bar and has three modes:
 
-- **Mr. Cool** starts the fans at 45°C and gives full power at 70°C.
+- **Mr. Fantastic** starts the fans at 45°C and gives full power at 70°C.
 - **Shake It to the MAX** is full blast, 24/7. Loud.
 - **Let It Burn** is Apple's way. macOS runs the fans.
 
@@ -27,7 +27,7 @@ You need a Mac with Apple silicon, fans, and macOS 14 or later. I've tested Fant
 
 ## Switch modes from any app
 
-- `⌃⌥⌘C`: Mr. Cool
+- `⌃⌥⌘F`: Mr. Fantastic
 - `⌃⌥⌘M`: Shake It to the MAX
 - `⌃⌥⌘B`: Let It Burn
 

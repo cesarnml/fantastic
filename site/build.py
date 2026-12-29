@@ -68,7 +68,7 @@ BLADES = f'''<g class="burn"><path d="{FLAME}"/><path class="heart" d="{HEART}"/
 def key(mode, name):
     return f'<button type="button" data-pick="{mode}" aria-pressed="{"true" if mode == "cool" else "false"}"><svg aria-hidden="true"><use href="#{mode}"/></svg><span>{name}</span></button>'
 
-MODES = [("cool", "Mr. Cool", "C"), ("max", "Shake It to the MAX", "M"), ("burn", "Let It Burn", "B")]
+MODES = [("cool", "Mr. Fantastic", "F"), ("max", "Shake It to the MAX", "M"), ("burn", "Let It Burn", "B")]
 KEYS = "\n        ".join(key(m, n) for m, n, _ in MODES)
 SHORT = "\n      ".join(f'<li><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>{k}</kbd></span><svg aria-hidden="true"><use href="#{m}"/></svg>{n}</li>' for m, n, k in MODES)
 
@@ -77,14 +77,14 @@ X = lambda t: 70 + (t - 40) * 14.2
 Y = lambda r: 380 - r * .072
 line = lambda pts: "M" + " L".join(f"{X(t):.0f},{Y(r):.0f}" for t, r in pts)
 FULL = 4520  # the average of the two fans' top speeds
-CHART = f'''<svg class="chart" viewBox="0 0 880 440" role="img" aria-label="Fan speed against chip temperature. macOS keeps the fans off until 87 degrees, then runs them at about 1,600 RPM. Mr. Cool starts at 45 degrees with 1,700 RPM and reaches full speed at 70 degrees. Shake It to the MAX runs at full speed at every temperature.">
+CHART = f'''<svg class="chart" viewBox="0 0 880 440" role="img" aria-label="Fan speed against chip temperature. macOS keeps the fans off until 87 degrees, then runs them at about 1,600 RPM. Mr. Fantastic starts at 45 degrees with 1,700 RPM and reaches full speed at 70 degrees. Shake It to the MAX runs at full speed at every temperature.">
       <g class="grid">{"".join(f'<path d="M70 {Y(r):.0f}H851"/><text x="58" y="{Y(r)+6:.0f}" text-anchor="end">{r:,}</text>' for r in (0,1000,2000,3000,4000))}
       {"".join(f'<text x="{X(t):.0f}" y="412" text-anchor="middle">{t}°</text>' for t in (40,50,60,70,80,90))}</g>
       <path class="l max" d="{line([(40,FULL),(95,FULL)])}"/>
       <path class="l cool" d="{line([(40,0),(45,0),(45,1700),(52,2200),(60,3200),(70,FULL-60),(95,FULL-60)])}"/>
       <path class="l burn" d="{line([(40,0),(87,0),(87,1583),(95,1583)])}"/>
       <text class="n max" x="{X(41):.0f}" y="{Y(FULL)+30:.0f}">Shake It to the MAX</text>
-      <text class="n cool" x="{X(62.5):.0f}" y="{Y(3050):.0f}">Mr. Cool</text>
+      <text class="n cool" x="{X(62.5):.0f}" y="{Y(3050):.0f}">Mr. Fantastic</text>
       <text class="n burn" x="{X(86):.0f}" y="{Y(1500):.0f}" text-anchor="end">Let It Burn</text>
     </svg>'''
 
@@ -112,8 +112,8 @@ INDEX = head("Fantastic: start your Mac’s fans before your lap notices", DESC,
     </div>
     <div class="pitch">
       <h1><span class="sr">Start your Mac’s fans before your lap notices</span><span class="wind" aria-hidden="true">Start your Mac’s fans before your lap notices</span></h1>
-      <p class="says" role="status">Mr. Cool starts early and gives full power at 70°.</p>
-      <p class="get"><a class="btn" href="{DMG}">Download for Mac</a><span>Free and open source, for Macs with<br>Apple silicon and fans.</span></p>
+      <p class="says" role="status">Mr. Fantastic starts early and gives full power at 70°.</p>
+      <p class="get"><a class="btn" href="{DMG}">Download for Mac</a><span>Free and open source, for Macs with <br>Apple silicon and fans.</span></p>
     </div>
   </div>
 </div></header>
@@ -122,7 +122,7 @@ INDEX = head("Fantastic: start your Mac’s fans before your lap notices", DESC,
 <section class="why" id="why"><div class="wrap">
   <div class="top">
     <h2>macOS left my fans off until 87°</h2>
-    <p>I kept the CPU and graphics busy on my 16-inch MacBook Pro. When the fans finally started, macOS ran them at about 1,600 RPM and left them there. Mr. Cool starts at 45°, at a speed I can’t hear, and goes all in at 70°.</p>
+    <p>I kept the CPU and graphics busy on my 16-inch MacBook Pro. When the fans finally started, macOS ran them at about 1,600 RPM and left them there. Mr. Fantastic starts at 45°, at a speed I can’t hear, and goes all in at 70°.</p>
   </div>
   <figure>
     {CHART}
@@ -203,11 +203,11 @@ DOCS = head("How to use Fantastic", "Install Fantastic, pick a mode, and switch 
 <p>To have Fantastic there every time you log in, open Settings and tick Open at login.</p></section>
 <section id="modes"><h2>The three modes</h2>
 <table class="tails"><tbody>
-<tr><td><svg aria-hidden="true"><use href="#cool"/></svg></td><td><b>Mr. Cool</b> Starts the fans when the chip reaches 45°, speeds up as it gets warmer, and gives full power at 70°. This is the mode you start with.</td></tr>
+<tr><td><svg aria-hidden="true"><use href="#cool"/></svg></td><td><b>Mr. Fantastic</b> Starts the fans when the chip reaches 45°, speeds up as it gets warmer, and gives full power at 70°. This is the mode you start with.</td></tr>
 <tr><td><svg aria-hidden="true"><use href="#max"/></svg></td><td><b>Shake It to the MAX</b> Full blast, 24/7. Loud.</td></tr>
 <tr><td><svg aria-hidden="true"><use href="#burn"/></svg></td><td><b>Let It Burn</b> Apple’s way: quiet first, cool later. macOS runs the fans, and Fantastic only shows you the numbers.</td></tr>
 </tbody></table>
-<h3>Mr. Cool in numbers</h3>
+<h3>Mr. Fantastic in numbers</h3>
 <table><tbody><tr><td>45°</td><td>1,700 RPM</td></tr><tr><td>52°</td><td>2,200 RPM</td></tr><tr><td>60°</td><td>3,200 RPM</td></tr><tr><td>70° and up</td><td>Full speed</td></tr></tbody></table>
 <p>In between, the speed climbs evenly.</p></section>
 <section id="menubar"><h2>What the menu bar shows</h2>
@@ -224,10 +224,10 @@ DOCS = head("How to use Fantastic", "Install Fantastic, pick a mode, and switch 
 <li>In Raycast’s settings, open Extensions, click +, and pick Add Script Directory.</li>
 <li>Choose the <code>raycast</code> folder.</li>
 </ol>
-<p>Now type “Mr. Cool” in Raycast.</p></section>
+<p>Now type “Mr. Fantastic” in Raycast.</p></section>
 <section id="links"><h2>Links for scripts</h2>
 <p>Each mode has a link, so anything that can open one can switch modes. If Fantastic isn’t open, the link opens it.</p>
-<pre><code>open -g fantastic://cool
+<pre><code>open -g fantastic://fantastic
 open -g fantastic://max
 open -g fantastic://burn</code></pre></section>
 <section id="colors"><h2>Colors</h2>
@@ -247,7 +247,7 @@ open -g fantastic://burn</code></pre></section>
 <p>Only an administrator can move a Mac’s fans, so Fantastic has a small helper that macOS runs with those rights. The helper takes orders only from Fantastic.</p>
 <p>Fantastic goes online by itself only to look for updates. It has no account. <a href="{GH}">The code is open</a> if you’d like to check.</p></section>
 <section id="help"><h2>If something’s off</h2>
-<h3>The fans don’t start</h3><p>In Mr. Cool, they start at 45°. If the chip is warmer than that, open Fantastic’s panel. It tells you what’s missing.</p>
+<h3>The fans don’t start</h3><p>In Mr. Fantastic, they start at 45°. If the chip is warmer than that, open Fantastic’s panel. It tells you what’s missing.</p>
 <h3>“Another app is running the fans”</h3><p>Quit the other fan app, such as Macs Fan Control. Fantastic takes over by itself.</p>
 <h3>“Fantastic’s fan helper isn’t answering”</h3><p>Click Restart the fan helper. If macOS asks, turn on Fantastic in Login Items again.</p>
 <h3>A shortcut does nothing</h3><p>Another app may be using the same keys. Pick different ones in Settings.</p>
