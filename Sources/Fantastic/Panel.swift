@@ -36,7 +36,7 @@ struct Panel: View {
           Text(split).font(.caption).foregroundStyle(.secondary).monospacedDigit()
         }
         Spacer()
-        Blades(rpm: model.status.rpm ?? 0).foregroundStyle(model.fanLevel.color)
+        Blades(rpm: model.status.rpm ?? 0, tail: Tail(model.selected))
       }
       ForEach(Array(model.status.fans.enumerated()), id: \.offset) { i, fan in
         row(model.status.fans.count == 2 ? ["Left fan", "Right fan"][i] : "Fan \(i + 1)", fan.rpm < 100 ? "Off" : "\(Int(fan.rpm)) RPM", .normal)
@@ -104,12 +104,13 @@ private struct PresetRow: View {
   var body: some View {
     Button(action: select) {
       HStack(spacing: 8) {
-        Image(systemName: isOn ? "checkmark.circle.fill" : "circle").foregroundStyle(isOn ? Color.accentColor : .secondary)
+        TailIcon(tail: Tail(preset)).fill(isOn ? AnyShapeStyle(Tail(preset).color) : AnyShapeStyle(.secondary)).frame(width: 24, height: 24)
         VStack(alignment: .leading, spacing: 1) {
           Text(preset.name)
           Text(preset.summary).font(.caption).foregroundStyle(.secondary)
         }
         Spacer(minLength: 0)
+        if isOn { Image(systemName: "checkmark").font(.callout.weight(.semibold)).foregroundStyle(.secondary) }
       }
       .contentShape(Rectangle())
     }
@@ -134,11 +135,12 @@ extension Preset {
 /// Turns while the fans turn, slowed down so the eye can follow.
 private struct Blades: View {
   let rpm: Double
+  let tail: Tail
   @Environment(\.accessibilityReduceMotion) private var still
 
   var body: some View {
     TimelineView(.animation(minimumInterval: 1 / 30, paused: still || rpm < 100)) { t in
-      Image(systemName: "fanblades.fill").font(.system(size: 30))
+      TailFan(on: tail).frame(width: 52, height: 52)
         .rotationEffect(.degrees(still || rpm < 100 ? 0 : (t.date.timeIntervalSinceReferenceDate * rpm / 10).truncatingRemainder(dividingBy: 360)))
     }
     .accessibilityHidden(true)

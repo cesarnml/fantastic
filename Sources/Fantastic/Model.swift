@@ -43,6 +43,7 @@ import ServiceManagement
 
   func select(_ preset: Preset) {
     selectedID = preset.id
+    changed?()
     apply()
   }
 

@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   private let popover = NSPopover()
   private var settings: NSWindow?
+  private var shownTail: Tail?
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     // Two copies would take turns with the one helper.
@@ -33,9 +34,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
   func applicationWillTerminate(_ notification: Notification) { model.shutDown() }
 
-  /// Two small lines: temperature over fan speed. Without a colour, the text follows the menu bar's light or dark look.
+  /// The mode's mark, then two small lines: temperature over fan speed. Without a colour, the text follows the menu bar's light or dark look.
   private func draw() {
     guard let button = item.button else { return }
+    let tail = Tail(model.selected)
+    if tail != shownTail {
+      button.image = Tail.menuBarImage(tail)
+      button.imagePosition = .imageLeading
+      shownTail = tail
+    }
     let s = model.status
     let top = s.chip.map { "\(Int($0))°C" } ?? "–"
     let bottom = s.rpm.map { $0 < 100 ? "off" : "\(Int(($0 / 50).rounded() * 50))" } ?? "–"
@@ -53,7 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     let title = NSMutableAttributedString(attributedString: line(top + "\n", model.chipLevel))
     title.append(line(bottom, model.fanLevel))
     button.attributedTitle = title
-    button.setAccessibilityLabel("Fantastic. Chip \(top), \(model.chipLevel.word). Fans \(bottom == "off" ? "off" : bottom + " RPM").")
+    button.setAccessibilityLabel("Fantastic. \(model.selected.name). Chip \(top), \(model.chipLevel.word). Fans \(bottom == "off" ? "off" : bottom + " RPM").")
   }
 
   @objc private func toggle() {

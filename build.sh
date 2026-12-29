@@ -5,8 +5,9 @@ cd "$(dirname "$0")"
 APP=build/Fantastic.app
 swift build -c release --arch arm64
 BIN=$(swift build -c release --arch arm64 --show-bin-path)
-rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Library/LaunchDaemons"
+rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Library/LaunchDaemons"
 cp "$BIN/Fantastic" "$BIN/FantasticHelper" "$APP/Contents/MacOS/"
+cp assets/icon/Fantastic.icns "$APP/Contents/Resources/"
 cp Info.plist "$APP/Contents/Info.plist"
 cp com.cesar.Fantastic.helper.plist "$APP/Contents/Library/LaunchDaemons/"
 ID=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 | awk '{print $2}' || true)
