@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+.build/
+xcuserdata/
+*.xcodeproj/
+tools/probe/bin/
+tools/probe/data/
