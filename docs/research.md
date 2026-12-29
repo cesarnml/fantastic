@@ -66,3 +66,32 @@ So handing the fans back regularly to see what Apple wants is out: they would st
 ## Not tested yet
 
 Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, sleep and crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
+
+## What published research says
+
+Read on 2026-12-29. "Abstract" means we read only the abstract or an excerpt.
+
+**Batteries.** Heat ages them, and so does cold.
+
+- A Sony LCO/graphite cell lost 4.22% of its capacity after 260 cycles at 25°C and 13.24% at 55°C. One cell at each temperature. [Leng et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4526891/)
+- LCO/graphite cells lasted longest at 15 to 25°C, and life fell roughly in a straight line from there to 45°C. [Spitthoff et al. 2023](https://discovery.ucl.ac.uk/id/eprint/10169672/1/batteries-09-00249-v2.pdf)
+- NMC/LMO 18650 cells aged slowest near 25°C and faster on both sides of it. [Waldmann et al. 2014](https://ui.adsabs.harvard.edu/abs/2014JPS...262..129W) (abstract)
+- These are battery temperatures in a lab, for other cells. Ours was 31 to 34°C during the tests. We don't know this Mac's cell chemistry, and we haven't measured whether faster fans cool the battery, so there is no battery preset and the app makes no battery claim.
+
+**Skin.** 43°C was the threshold for significant discomfort with a tablet, in a study of 60 people. [Google, 2026](https://research.google/pubs/an-empirical-study-of-tablet-ergonomics-the-interplay-of-temperature-orientation-and-use-behaviors/) (abstract). That is the surface, not the chip. Notebookcheck measured at most 39°C under this MacBook model at full load in a 20°C room. [Review](https://www.notebookcheck.net/Apple-MacBook-Pro-16-2021-M1-Pro-in-Review-The-best-multimedia-laptop-for-content-creators.579013.0.html). A hot room or a lap makes it warmer. Cesar feels heat once the chip average is around 48 to 52°C, and Cool Lap is tuned to that.
+
+**Power.** A hotter chip leaks more power, and a faster fan uses more, so there is a best point in between. On one server it was near 70°C, at a low 2400 RPM. [Zapater et al. 2013](https://www.bu.edu/peaclab/files/2014/03/zapater_DATE13.pdf). The number doesn't carry over to a laptop; the shape should. By the usual fan rules, power grows with the cube of speed, so 2200 RPM takes about an eighth of what 4400 does.
+
+**Noise.** Rule of thumb: doubling the speed adds about 15 dB. [DigiKey](https://www.digikey.com/en/articles/important-parameters-for-optimizing-dc-fan-operation)
+
+**Fan wear.** Bearing grease ages faster when hot, and higher speed also shortens life. [Electronics Cooling 1996](https://electronics-cooling.com/1996/05/how-to-evaluate-fan-life). We found no study of laptop fans or of starting and stopping them.
+
+## What the presets take from this
+
+| Choice | Based on |
+|---|---|
+| Quiet: 1700 RPM from 48°C, 2200 from 55°C, held to 80°C | Above every speed Apple used in our tests; Cesar can't hear 2222 RPM |
+| Cool Lap: 1700 from 45°C, 2200 at 52°C, 3200 at 60°C, full at 70°C | His comfort range: 65°C on the CPU average would alarm him. A preference, not a limit from a study; the cooling isn't measured yet |
+| Long stretches at a low speed instead of short fast ones | Power and noise climb steeply with speed |
+| At least 2 minutes per hold, and a full minute cool before letting go | Judgement: fewer starts and stops |
+| Slowest speed 1700 RPM | Just above Apple's 1522 / 1643 |

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.cesar.Fantastic.helper</string>
+	<key>BundleProgram</key><string>Contents/MacOS/FantasticHelper</string>
+	<key>MachServices</key><dict><key>com.cesar.Fantastic.helper</key><true/></dict>
+	<key>AssociatedBundleIdentifiers</key><string>com.cesar.Fantastic</string>
+	<!-- Starts again after a crash, so the fans always get back to macOS. A normal exit stays exited. -->
+	<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+	<key>ThrottleInterval</key><integer>1</integer>
+	<key>ProcessType</key><string>Interactive</string>
+</dict>
+</plist>
