@@ -121,9 +121,26 @@ final class FanCoreTests: XCTestCase {
     let l = Levels.chip
     XCTAssertEqual(l.level(for: 55, was: .normal), .yellow)
     XCTAssertEqual(l.level(for: 53, was: .yellow), .yellow)
-    XCTAssertEqual(l.level(for: 51, was: .yellow), .normal)
+    XCTAssertEqual(l.level(for: 51, was: .yellow), .green)
+    XCTAssertEqual(l.level(for: 46, was: .green), .green)
+    XCTAssertEqual(l.level(for: 44, was: .green), .normal)
     XCTAssertEqual(l.level(for: 90, was: .normal), .red)
     XCTAssertEqual(l.level(for: 60, was: .red), .yellow)
+  }
+
+  func testColorsStartWhereTheFansAreHeard() {
+    let start = Levels.fan
+    func level(_ rpm: Double) -> Level { start.level(for: rpm / 4296 * 100, was: .normal) }
+    XCTAssertEqual([2150, 2200, 2650, 2750, 3250, 3350, 3900].map(level), [.normal, .green, .green, .yellow, .yellow, .orange, .red])
+    XCTAssertEqual(Levels.battery.level(for: 34, was: .normal), .normal)
+    XCTAssertEqual(Levels.battery.level(for: 35, was: .normal), .yellow)
+  }
+
+  func testColorsSavedWithoutGreenStillLoad() throws {
+    func load(_ json: String) throws -> Levels { try JSONDecoder().decode(Levels.self, from: Data(json.utf8)) }
+    XCTAssertEqual(try load(#"{"yellow":60,"orange":75,"red":88}"#), Levels(53, 60, 75, 88))
+    XCTAssertEqual(try load(#"{"yellow":50,"orange":70,"red":90}"#), .oldFan)
+    XCTAssertEqual(try JSONDecoder().decode(Levels.self, from: JSONEncoder().encode(Levels.fan)), .fan)
   }
 
   func testChipIsTheHotterSide() {

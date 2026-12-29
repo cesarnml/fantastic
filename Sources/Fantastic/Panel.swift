@@ -229,7 +229,8 @@ struct SettingsView: View {
 
   @ViewBuilder private func levels(_ l: Binding<Levels>, _ unit: String, _ range: ClosedRange<Double>) -> some View {
     let v = l.wrappedValue
-    Stepper("Yellow from \(Int(v.yellow))\(unit)", value: l.yellow, in: range.lowerBound...(v.orange - 1))
+    Stepper("Green from \(Int(v.green))\(unit)", value: l.green, in: range.lowerBound...max(range.lowerBound, v.yellow - 1))
+    Stepper("Yellow from \(Int(v.yellow))\(unit)", value: l.yellow, in: (v.green + 1)...(v.orange - 1))
     Stepper("Orange from \(Int(v.orange))\(unit)", value: l.orange, in: (v.yellow + 1)...(v.red - 1))
     Stepper("Red from \(Int(v.red))\(unit)", value: l.red, in: (v.orange + 1)...range.upperBound)
   }

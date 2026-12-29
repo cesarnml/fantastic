@@ -50,6 +50,8 @@ CPU and GPU both busy for 204 s, then 90 s of cooldown (`tools/probe/hotload.sh`
 
 Cesar can't hear 2222 RPM (his report, 2026-12-29). Mr. Fantastic stays at or below 2200 RPM up to 52°C. To find his real limit, run `tools/probe/fantest.sh listen` in a quiet room.
 
+Later that day he couldn't hear 2700 either, and 2800 was barely audible. So the fan speed turns green at about 2200 RPM and yellow at about 2700.
+
 ## Taking and returning the fans
 
 From `tools/probe/fantest.sh`, one run at about 21 W with the fans asleep:

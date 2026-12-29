@@ -235,7 +235,7 @@ brew install --cask fantastic</code></pre>
 open -g fantastic://max
 open -g fantastic://burn</code></pre></section>
 <section id="colors"><h2>Colors</h2>
-<p>The temperature and the fan speed turn yellow, orange, then red as they climb. In Settings you choose where each color starts.</p>
+<p>The temperature and the fan speed turn green, yellow, orange, then red as they climb. In Settings you choose where each color starts.</p>
 <p>If you want no color at all, tick No colors.</p></section>
 <section id="fans"><h2>How Fantastic runs the fans</h2>
 <ul>

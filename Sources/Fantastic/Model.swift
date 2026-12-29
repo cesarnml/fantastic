@@ -32,7 +32,8 @@ import ServiceManagement
   init() {
     selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.mrFantastic.id
     chipLevels = Self.load("chipLevels") ?? .chip
-    fanLevels = Self.load("fanLevels") ?? .fan
+    let fan = Self.load("fanLevels") ?? Levels.fan
+    fanLevels = fan == .oldFan ? .fan : fan
     noColors = UserDefaults.standard.bool(forKey: "noColors")
     link.onStatus = { [weak self] in self?.receive($0) }
     link.onLost = { [weak self] in

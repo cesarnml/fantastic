@@ -110,11 +110,12 @@ extension Level {
   var nsColor: NSColor? {
     switch self {
     case .normal: nil
+    case .green: .systemGreen
     case .yellow: .systemYellow
     case .orange: .systemOrange
     case .red: .systemRed
     }
   }
   var color: Color { nsColor.map { Color(nsColor: $0) } ?? .primary }
-  var word: String { ["Cool", "Warm", "Hot", "Very hot"][rawValue] }
+  var word: String { ["Cool", "Cool", "Warm", "Hot", "Very hot"][rawValue] }
 }
