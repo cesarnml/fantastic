@@ -148,13 +148,25 @@ private struct Blades: View {
   let tail: Tail
   let noColors: Bool
   @Environment(\.accessibilityReduceMotion) private var still
+  @State private var motion = Motion()
+  @State private var resting = false
+
+  /// A class, so that moving it on doesn't redraw the view a second time.
+  private final class Motion { var spin = Spin() }
+
+  private var off: Bool { rpm < 100 }
 
   var body: some View {
-    TimelineView(.animation(minimumInterval: 1 / 30, paused: still || rpm < 100)) { t in
+    TimelineView(.animation(paused: still || resting)) { t in
       TailFan(on: tail, color: noColors ? .primary : tail.color).frame(width: 52, height: 52)
-        .rotationEffect(.degrees(still || rpm < 100 ? 0 : (t.date.timeIntervalSinceReferenceDate * rpm / 10).truncatingRemainder(dividingBy: 360)))
+        .rotationEffect(.degrees(still ? 0 : motion.spin.advance(to: t.date.timeIntervalSinceReferenceDate, rpm: rpm)))
     }
     .accessibilityHidden(true)
+    // Time to come to a stop before the frames do.
+    .task(id: off) {
+      if off { try? await Task.sleep(for: .seconds(4)) }
+      if !Task.isCancelled { resting = off }
+    }
   }
 }
 
