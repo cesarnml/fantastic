@@ -159,7 +159,9 @@ INDEX = head("Fantastic: start your Mac’s fans before your lap notices", DESC,
       <li>Turn on Fantastic. macOS asks for your password once, because only an administrator can move the fans.</li>
     </ol>
     <p>Do you use Homebrew?</p>
-    <div class="cmd"><code>brew install --cask cesarnml/fantastic/fantastic</code><button type="button" class="copy">Copy</button></div>
+    <div class="cmd"><code>brew tap cesarnml/fantastic
+brew trust cesarnml/fantastic
+brew install --cask fantastic</code><button type="button" class="copy">Copy</button></div>
     <h3>What you need</h3>
     <p>A Mac with Apple silicon, fans, and macOS 14 or later. The MacBook Air has no fans, so there’s nothing to run. I’ve tested Fantastic on a 16-inch MacBook Pro with M1 Pro. <a href="{GH}/issues">Tell me how it goes on yours</a>.</p>
   </div>
@@ -198,8 +200,10 @@ DOCS = head("How to use Fantastic", "Install Fantastic, pick a mode, and switch 
 <li>Open Fantastic. A tail appears in your menu bar, and its panel opens.</li>
 <li>Click Open Login Items and turn on Fantastic. macOS asks for your password once.</li>
 </ol>
-<p>With Homebrew, this does the first step:</p>
-<pre><code>brew install --cask cesarnml/fantastic/fantastic</code></pre>
+<p>With Homebrew, these three commands do the first step:</p>
+<pre><code>brew tap cesarnml/fantastic
+brew trust cesarnml/fantastic
+brew install --cask fantastic</code></pre>
 <p>To have Fantastic there every time you log in, open Settings and tick Open at login.</p></section>
 <section id="modes"><h2>The three modes</h2>
 <table class="tails"><tbody>

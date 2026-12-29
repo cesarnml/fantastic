@@ -23,7 +23,7 @@ info() { /usr/libexec/PlistBuddy -c "Print $1" "${2:-Info.plist}"; }
 VERSION=$(info CFBundleShortVersionString)
 TAG="v$VERSION"
 
-# brew install --cask cesarnml/fantastic/fantastic
+# brew tap cesarnml/fantastic; brew trust cesarnml/fantastic; brew install --cask fantastic
 # Reads the DMG that's on the release, so the checksum is the one people get.
 cask() {
   local tap=build/homebrew-fantastic dl=build/cask-dmg sha

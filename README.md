@@ -18,7 +18,9 @@ I kept the CPU and graphics busy on my 16-inch MacBook Pro, and macOS left the f
 [Download Fantastic](https://github.com/cesarnml/fantastic/releases/latest/download/Fantastic.dmg), open it, and drag Fantastic to Applications. Or with Homebrew:
 
 ```bash
-brew install --cask cesarnml/fantastic/fantastic
+brew tap cesarnml/fantastic
+brew trust cesarnml/fantastic
+brew install --cask fantastic
 ```
 
 Then open Fantastic, click **Open Login Items** and turn on Fantastic. macOS asks for your password once, because only an administrator can move the fans.

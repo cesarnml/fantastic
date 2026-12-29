@@ -95,7 +95,7 @@ kbd { display: inline-grid; place-items: center; min-width: 40px; height: 40px; 
 .install li + li { margin-top: 12px; } .install li::marker { font-weight: 900; }
 .install h3 { margin-top: 36px; } .install h3 + p { margin-top: 6px; max-width: 62ch; }
 .cmd { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 8px 8px 8px 20px; border-radius: 16px; background: var(--coal); color: #fff; width: fit-content; max-width: 100%; }
-.cmd code { overflow-x: auto; white-space: nowrap; min-width: 0; padding-block: 8px; }
+.cmd code { overflow-x: auto; white-space: pre; min-width: 0; padding-block: 8px; }
 .copy { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: var(--coal); font: 800 16px "Recursive", system-ui, sans-serif; cursor: pointer; }
 
 /* ── The crew ── */
