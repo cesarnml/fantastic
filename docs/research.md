@@ -17,7 +17,19 @@ Nine busy cores for 8 minutes, then a cooldown, with nothing else controlling th
 
 - The fans were off for the whole load and started only after it. Apple isn't following the CPU temperature of the moment. We don't know what triggers it: no single sensor explains it in this log.
 - So the handoff's idea of estimating Apple's target from CPU temperature won't work as written. At 62°C we saw both "off" and 1522 RPM.
-- Still unknown: Apple's speeds under a heavier or longer load, or with the GPU busy.
+
+CPU and GPU both busy for 204 s, then 90 s of cooldown (`tools/probe/hotload.sh`):
+
+- Apple started the fans about 52 s in, with the CPU average near 80°C and the GPU near 87°C.
+- It asked for 1522 / 1643 RPM and never changed that, up to 82°C CPU and 89°C GPU. It was still asking for it at 56°C, when the log ended.
+- So a target of 1650 RPM or more on both fans was at or above Apple's at every moment we have logged. Above 89°C, and under longer loads, we haven't looked. Don't claim "never less than Apple".
+
+## The safety rule we build on
+
+1. Our own curve decides, on the chip temperature: the higher of the CPU and GPU averages.
+2. Whenever we hold the fans, each one gets at least 1700 RPM, and never less than Apple's target at takeover.
+3. Every preset reaches full speed by 95°C.
+4. We hand back to macOS only once the chip is cool, or on quit, crash, sleep or unreadable sensors.
 
 ## Fan keys
 
@@ -30,6 +42,7 @@ Nine busy cores for 8 minutes, then a cooldown, with nothing else controlling th
 
 - CPU cores appear as ten groups of three `Tp` keys. The middle ones are `Tp01 05 09 0D 0H 0L 0P 0T 0X 0b`; their average is our CPU average for now.
 - One snapshot under Macs Fan Control put its "CPU Core Average" at about 46.3°C, worked out from its fan targets. Ours read 46.9°C. That needs a longer comparison.
+- CPU and GPU averages stay close: the CPU was about 2°C hotter under a CPU load, and the GPU about 7°C hotter with both busy.
 - GPU keys `Tg05` and `Tg0D` read a fake 9.2°C when the GPU is asleep. Ignore such readings, or the average is wrong.
 - Battery: `TB0T`, `TB1T`, `TB2T`. It rose from 31.9 to 33.3°C during the load.
 
@@ -52,4 +65,4 @@ So handing the fans back regularly to see what Apple wants is out: they would st
 
 ## Not tested yet
 
-Whether Apple's wish stays visible in some other key, Apple's speeds under heavier or longer loads, sleep and crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
+Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, sleep and crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
