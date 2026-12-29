@@ -51,7 +51,7 @@ def head(title, desc, path, up=""):
 <meta property="og:image" content="{URL}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A desk fan with a flame, a snowflake and a lightning bolt on its blades, blowing the words: Start your Mac’s fans before your lap notices.">
+<meta property="og:image:alt" content="A desk fan with a flame, a snowflake and a lightning bolt on its blades, blowing the words: Keep your lap and your Mac stupidly cool.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
@@ -99,7 +99,7 @@ def nav(docs=False):
     links = f'<a href="/docs" aria-current="page">Docs</a>' if docs else '<a href="#why">Why</a><a href="/docs">Docs</a>'
     return f'<nav><a class="brand" href="/"><img src="/icon.png" width="44" height="44" alt="">Fantastic</a><div>{links}<a href="{GH}">GitHub</a></div></nav>'
 
-INDEX = head("Fantastic: start your Mac’s fans before your lap notices", DESC, "/") + f'''
+INDEX = head("Fantastic: keep your lap and your Mac stupidly cool", DESC, "/") + f'''
 <header class="hero" id="demo"><div class="wrap">
   {nav()}
   <div class="stage">
@@ -111,7 +111,7 @@ INDEX = head("Fantastic: start your Mac’s fans before your lap notices", DESC,
       </div>
     </div>
     <div class="pitch">
-      <h1><span class="sr">Start your Mac’s fans before your lap notices</span><span class="wind" aria-hidden="true">Start your Mac’s fans before your lap notices</span></h1>
+      <h1><span class="sr">Keep your lap and your Mac stupidly cool</span><span class="wind" aria-hidden="true">Keep your lap and your Mac stupidly cool</span></h1>
       <p class="says" role="status">Mr. Fantastic starts early and gives full power at 70°.</p>
       <p class="get"><a class="btn" href="{DMG}">Download for Mac</a><span>Free and open source, for Macs with <br>Apple silicon and fans.</span></p>
     </div>

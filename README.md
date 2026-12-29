@@ -1,4 +1,4 @@
-<p align="center"><a href="https://getfantastic.vercel.app"><img src="https://getfantastic.vercel.app/og.jpg" width="720" alt="A desk fan with a flame, a snowflake and a lightning bolt on its blades, blowing the words: Start your Mac's fans before your lap notices."></a></p>
+<p align="center"><a href="https://getfantastic.vercel.app"><img src="https://getfantastic.vercel.app/og.jpg" width="720" alt="A desk fan with a flame, a snowflake and a lightning bolt on its blades, blowing the words: Keep your lap and your Mac stupidly cool."></a></p>
 
 <p align="center">
   <a href="https://github.com/cesarnml/fantastic/releases/latest/download/Fantastic.dmg"><b>Download for Mac</b></a>
