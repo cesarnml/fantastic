@@ -18,6 +18,8 @@ struct Panel: View {
       HStack {
         Button("Settings…", action: openSettings)
         Spacer()
+        Button("Version \(About.version)", action: openSettings).font(.caption)
+        Spacer()
         Button("Quit") { NSApp.terminate(nil) }
       }
       .buttonStyle(.plain)
@@ -156,6 +158,27 @@ private struct Blades: View {
   }
 }
 
+/// Which Fantastic this is, and where it comes from.
+struct About: View {
+  static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+
+  var body: some View {
+    HStack(spacing: 14) {
+      Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64).accessibilityHidden(true)
+      VStack(alignment: .leading, spacing: 3) {
+        Text("Fantastic").font(.title2.bold())
+        Text("Version \(Self.version)").foregroundStyle(.secondary).textSelection(.enabled)
+        HStack(spacing: 12) {
+          Link("Website", destination: URL(string: "https://getfantastic.vercel.app")!)
+          Link("What's new", destination: URL(string: "https://github.com/cesarnml/fantastic/releases")!)
+          Link("Report a problem", destination: URL(string: "https://github.com/cesarnml/fantastic/issues")!)
+        }
+        .font(.callout)
+      }
+    }
+  }
+}
+
 struct SettingsView: View {
   @Environment(Model.self) private var model
   @Environment(Shortcuts.self) private var shortcuts
@@ -166,6 +189,7 @@ struct SettingsView: View {
     @Bindable var shortcuts = shortcuts
     @Bindable var updates = updates
     Form {
+      Section { About() }
       Toggle("Open at login", isOn: $model.opensAtLogin)
       Section("Keyboard shortcuts") {
         Toggle("Switch modes from any app", isOn: $shortcuts.enabled)
@@ -188,8 +212,7 @@ struct SettingsView: View {
       }
     }
     .formStyle(.grouped)
-    .frame(width: 380)
-    .fixedSize(horizontal: false, vertical: true)
+    .frame(width: 380, height: 640)  // it scrolls, so it fits a small screen
   }
 
   @ViewBuilder private func levels(_ l: Binding<Levels>, _ unit: String, _ range: ClosedRange<Double>) -> some View {
