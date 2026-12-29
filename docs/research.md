@@ -33,6 +33,23 @@ Nine busy cores for 8 minutes, then a cooldown, with nothing else controlling th
 - GPU keys `Tg05` and `Tg0D` read a fake 9.2°C when the GPU is asleep. Ignore such readings, or the average is wrong.
 - Battery: `TB0T`, `TB1T`, `TB2T`. It rose from 31.9 to 33.3°C during the load.
 
+## Noise
+
+Cesar can't hear 2222 RPM (his report, 2026-12-29). The Quiet preset is capped at 2200 RPM until `tools/probe/fantest.sh listen` is run in a quiet room.
+
+## Taking and returning the fans
+
+From `tools/probe/fantest.sh`, one run at about 21 W with the fans asleep:
+
+- **The minimum can't be raised.** The Mac refuses writes to `F0Mn` (SMC result 0x86).
+- **Taking over works directly** and took 0.05 and 0.19 s. No unlock was needed.
+- **From a standstill, the fans need about 2 s to start turning** and about 5.5 s to reach 2500 RPM. They then stayed within about 60 RPM of the target.
+- **Handing back a spinning fan stops it** when Apple wants it off: from 2500 to 0 RPM in about a second.
+- **After such a stop, a restart is slow.** A new target sent 3.5 s after the stop got no movement for the 8 s we held it. The first movement came about 13 s after the stop, when we had already let go.
+- While we hold the fans, `F0Tg` and `F1Tg` show our target, so they no longer tell us what Apple wants. We haven't checked whether another key does.
+
+So handing the fans back regularly to see what Apple wants is out: they would stop and restart each time.
+
 ## Not tested yet
 
-Raising `F0Mn`, taking and returning the fans, whether Apple's wish stays visible while we hold them, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
+Whether Apple's wish stays visible in some other key, Apple's speeds under heavier or longer loads, sleep and crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
