@@ -3,6 +3,8 @@ import XCTest
 
 final class FanCoreTests: XCTestCase {
   let maxima = [4296.0, 4744.0]
+  /// Gentle and steady, so these tests don't move when a preset is tuned.
+  let gentle = Preset(id: "gentle", name: "gentle", curve: Curve([.init(48, 1700), .init(55, 2200), .init(80, 2200)]))
 
   /// Runs the policy every 2 s at one temperature and returns the last decision.
   @discardableResult
@@ -15,8 +17,8 @@ final class FanCoreTests: XCTestCase {
   }
 
   func testEveryPresetStaysAboveTheFloorAndIsFlatOutWhenHot() {
-    let odd = Preset.custom(name: "odd", start: 200, full: 5)
-    for preset in Preset.builtIn + [odd] {
+    let odd = Preset(id: "odd", name: "odd", curve: Curve([.init(200, 5), .init(5, 9000)]))
+    for preset in Preset.all + [odd] {
       guard let curve = preset.curve else { continue }
       for top in maxima {
         var last = 0.0
@@ -32,14 +34,14 @@ final class FanCoreTests: XCTestCase {
     }
   }
 
-  func testQuietStaysInaudibleUpTo80() {
-    for t in stride(from: 40.0, through: 80, by: 1) {
-      XCTAssertLessThanOrEqual(Preset.quiet.curve!.speed(at: t, max: 4296), 2200)
+  func testMrCoolIsSilentUpTo52() {
+    for t in stride(from: 40.0, through: 52, by: 1) {
+      XCTAssertLessThanOrEqual(Preset.mrCool.curve!.speed(at: t, max: 4296), 2200)
     }
   }
 
-  func testCoolLapGivesEverythingAt70() {
-    let curve = Preset.coolLap.curve!
+  func testMrCoolGivesEverythingAt70() {
+    let curve = Preset.mrCool.curve!
     for top in maxima {
       XCTAssertEqual(curve.speed(at: 70, max: top), top)
       XCTAssertGreaterThan(curve.speed(at: 65, max: top), 3600)
@@ -51,55 +53,55 @@ final class FanCoreTests: XCTestCase {
     let curve = try JSONDecoder().decode(Curve.self, from: bad)
     XCTAssertTrue(curve.points.allSatisfy { $0.rpm >= Safety.slowest && $0.temperature <= 90 })
     XCTAssertThrowsError(try JSONDecoder().decode(Curve.self, from: Data("[]".utf8)))
-    for p in Preset.builtIn { XCTAssertEqual(try JSONDecoder().decode(Preset.self, from: JSONEncoder().encode(p)), p) }
+    for c in Preset.all.compactMap(\.curve) { XCTAssertEqual(try JSONDecoder().decode(Curve.self, from: JSONEncoder().encode(c)), c) }
   }
 
-  func testAppleNeverHolds() {
+  func testLetItBurnNeverHolds() {
     var p = FanPolicy()
-    XCTAssertEqual(run(&p, .apple, chip: 99, from: 0, seconds: 60, pressure: true), .leave)
+    XCTAssertEqual(run(&p, .letItBurn, chip: 99, from: 0, seconds: 60, pressure: true), .leave)
   }
 
   func testLeavesACoolMacAloneAndIgnoresASpike() {
     var p = FanPolicy()
-    XCTAssertEqual(run(&p, .quiet, chip: 42, from: 0, seconds: 300), .leave)
-    XCTAssertEqual(run(&p, .quiet, chip: 60, from: 302, seconds: 4), .leave)
-    XCTAssertEqual(run(&p, .quiet, chip: 42, from: 308, seconds: 60), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 42, from: 0, seconds: 300), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 60, from: 302, seconds: 4), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 42, from: 308, seconds: 60), .leave)
   }
 
   func testTakesOverWhenWarmAndSettlesAtTheCurve() {
     var p = FanPolicy()
-    XCTAssertEqual(run(&p, .quiet, chip: 65, from: 0, seconds: 8), .leave)
-    XCTAssertEqual(run(&p, .quiet, chip: 65, from: 10, seconds: 60), .hold([2200, 2200]))
+    XCTAssertEqual(run(&p, gentle, chip: 65, from: 0, seconds: 8), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 65, from: 10, seconds: 60), .hold([2200, 2200]))
   }
 
   func testHeatGoesStraightToFullSpeed() {
     var p = FanPolicy()
-    XCTAssertEqual(run(&p, .quiet, chip: 96, from: 0, seconds: 0), .hold(maxima))
+    XCTAssertEqual(run(&p, gentle, chip: 96, from: 0, seconds: 0), .hold(maxima))
     var q = FanPolicy()
-    XCTAssertEqual(run(&q, .quiet, chip: 60, from: 0, seconds: 0, pressure: true), .hold(maxima))
+    XCTAssertEqual(run(&q, gentle, chip: 60, from: 0, seconds: 0, pressure: true), .hold(maxima))
   }
 
   func testNeverTakesOverToGoSlowerThanApple() {
     var p = FanPolicy()
-    XCTAssertEqual(run(&p, .quiet, chip: 65, from: 0, seconds: 120, apple: [3000, 3000]), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 65, from: 0, seconds: 120, apple: [3000, 3000]), .leave)
   }
 
   func testKeepsApplesSpeedFromTakeoverUntilClearlyCooler() {
     var p = FanPolicy()
-    run(&p, .coolLap, chip: 70, from: 0, seconds: 60, apple: [2500, 2600])
+    run(&p, .mrCool, chip: 70, from: 0, seconds: 60, apple: [2500, 2600])
     // While we hold the fans, the targets we read back are our own.
-    guard case .hold(let near) = run(&p, .coolLap, chip: 62, from: 62, seconds: 200) else { return XCTFail() }
+    guard case .hold(let near) = run(&p, .mrCool, chip: 62, from: 62, seconds: 200) else { return XCTFail() }
     XCTAssertGreaterThanOrEqual(near[0], 2500)
-    guard case .hold(let cool) = run(&p, .coolLap, chip: 47, from: 264, seconds: 200) else { return XCTFail() }
+    guard case .hold(let cool) = run(&p, .mrCool, chip: 47, from: 264, seconds: 200) else { return XCTFail() }
     XCTAssertLessThan(cool[0], 2500)
   }
 
   func testHandsBackOnlyAfterStayingCool() {
     var p = FanPolicy()
-    run(&p, .quiet, chip: 60, from: 0, seconds: 200)
-    XCTAssertNotEqual(run(&p, .quiet, chip: 46, from: 202, seconds: 600), .leave, "46 is within the margin")
-    XCTAssertNotEqual(run(&p, .quiet, chip: 38, from: 804, seconds: 40), .leave)
-    XCTAssertEqual(run(&p, .quiet, chip: 38, from: 846, seconds: 90), .leave)
+    run(&p, gentle, chip: 60, from: 0, seconds: 200)
+    XCTAssertNotEqual(run(&p, gentle, chip: 46, from: 202, seconds: 600), .leave, "46 is within the margin")
+    XCTAssertNotEqual(run(&p, gentle, chip: 38, from: 804, seconds: 40), .leave)
+    XCTAssertEqual(run(&p, gentle, chip: 38, from: 846, seconds: 90), .leave)
     XCTAssertFalse(p.isHolding)
   }
 
@@ -107,7 +109,7 @@ final class FanCoreTests: XCTestCase {
     var p = FanPolicy()
     var last: Double?
     for t in stride(from: 0.0, through: 400, by: 2) {
-      let d = p.decide(.init(chip: t < 100 ? 74 : 50, appleTargets: [0, 0], maxima: maxima), curve: Preset.coolLap.curve, now: t)
+      let d = p.decide(.init(chip: t < 100 ? 74 : 50, appleTargets: [0, 0], maxima: maxima), curve: Preset.mrCool.curve, now: t)
       guard case .hold(let v) = d else { continue }
       if let last { XCTAssertLessThanOrEqual(v[0] - last, 850); XCTAssertLessThanOrEqual(last - v[0], 150) }
       last = v[0]

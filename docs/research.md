@@ -48,7 +48,7 @@ CPU and GPU both busy for 204 s, then 90 s of cooldown (`tools/probe/hotload.sh`
 
 ## Noise
 
-Cesar can't hear 2222 RPM (his report, 2026-12-29). The Quiet preset is capped at 2200 RPM until `tools/probe/fantest.sh listen` is run in a quiet room.
+Cesar can't hear 2222 RPM (his report, 2026-12-29). Mr. Cool stays at or below 2200 RPM up to 52°C. To find his real limit, run `tools/probe/fantest.sh listen` in a quiet room.
 
 ## Taking and returning the fans
 
@@ -78,7 +78,7 @@ Read on 2026-12-29. "Abstract" means we read only the abstract or an excerpt.
 - NMC/LMO 18650 cells aged slowest near 25°C and faster on both sides of it. [Waldmann et al. 2014](https://ui.adsabs.harvard.edu/abs/2014JPS...262..129W) (abstract)
 - These are battery temperatures in a lab, for other cells. Ours was 31 to 34°C during the tests. We don't know this Mac's cell chemistry, and we haven't measured whether faster fans cool the battery, so there is no battery preset and the app makes no battery claim.
 
-**Skin.** 43°C was the threshold for significant discomfort with a tablet, in a study of 60 people. [Google, 2026](https://research.google/pubs/an-empirical-study-of-tablet-ergonomics-the-interplay-of-temperature-orientation-and-use-behaviors/) (abstract). That is the surface, not the chip. Notebookcheck measured at most 39°C under this MacBook model at full load in a 20°C room. [Review](https://www.notebookcheck.net/Apple-MacBook-Pro-16-2021-M1-Pro-in-Review-The-best-multimedia-laptop-for-content-creators.579013.0.html). A hot room or a lap makes it warmer. Cesar feels heat once the chip average is around 48 to 52°C, and Cool Lap is tuned to that.
+**Skin.** 43°C was the threshold for significant discomfort with a tablet, in a study of 60 people. [Google, 2026](https://research.google/pubs/an-empirical-study-of-tablet-ergonomics-the-interplay-of-temperature-orientation-and-use-behaviors/) (abstract). That is the surface, not the chip. Notebookcheck measured at most 39°C under this MacBook model at full load in a 20°C room. [Review](https://www.notebookcheck.net/Apple-MacBook-Pro-16-2021-M1-Pro-in-Review-The-best-multimedia-laptop-for-content-creators.579013.0.html). A hot room or a lap makes it warmer. Cesar feels heat once the chip average is around 48 to 52°C, and Mr. Cool is tuned to that.
 
 **Power.** A hotter chip leaks more power, and a faster fan uses more, so there is a best point in between. On one server it was near 70°C, at a low 2400 RPM. [Zapater et al. 2013](https://www.bu.edu/peaclab/files/2014/03/zapater_DATE13.pdf). The number doesn't carry over to a laptop; the shape should. By the usual fan rules, power grows with the cube of speed, so 2200 RPM takes about an eighth of what 4400 does.
 
@@ -90,8 +90,7 @@ Read on 2026-12-29. "Abstract" means we read only the abstract or an excerpt.
 
 | Choice | Based on |
 |---|---|
-| Quiet: 1700 RPM from 48°C, 2200 from 55°C, held to 80°C | Above every speed Apple used in our tests; Cesar can't hear 2222 RPM |
-| Cool Lap: 1700 from 45°C, 2200 at 52°C, 3200 at 60°C, full at 70°C | His comfort range: 65°C on the CPU average would alarm him. A preference, not a limit from a study; the cooling isn't measured yet |
+| Mr. Cool: 1700 from 45°C, 2200 at 52°C, 3200 at 60°C, full at 70°C | His comfort range: 65°C on the CPU average would alarm him. A preference, not a limit from a study; the cooling isn't measured yet |
 | Long stretches at a low speed instead of short fast ones | Power and noise climb steeply with speed |
 | At least 2 minutes per hold, and a full minute cool before letting go | Judgement: fewer starts and stops |
 | Slowest speed 1700 RPM | Just above Apple's 1522 / 1643 |

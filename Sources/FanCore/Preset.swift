@@ -59,7 +59,7 @@ public struct Curve: Codable, Equatable, Sendable {
   }
 }
 
-public struct Preset: Codable, Equatable, Identifiable, Sendable {
+public struct Preset: Equatable, Identifiable, Sendable {
   public var id, name: String
   /// nil leaves the fans to macOS.
   public var curve: Curve?
@@ -70,14 +70,10 @@ public struct Preset: Codable, Equatable, Identifiable, Sendable {
     self.curve = curve
   }
 
-  public static let apple = Preset(id: "apple", name: "Apple", curve: nil)
-  /// 2200 RPM is as fast as Cesar can't hear.
-  public static let quiet = Preset(id: "quiet", name: "Quiet", curve: Curve([.init(48, 1700), .init(55, 2200), .init(80, 2200)]))
-  public static let coolLap = Preset(id: "coolLap", name: "Cool Lap", curve: Curve([.init(45, 1700), .init(52, 2200), .init(60, 3200), .init(70, 20_000)]))
-  public static let fullBlast = Preset(id: "fullBlast", name: "Full Blast", curve: Curve([.init(0, 20_000)]))
-  public static let builtIn = [apple, quiet, coolLap, fullBlast]
-
-  public static func custom(id: String = UUID().uuidString, name: String, start: Double, full: Double) -> Preset {
-    Preset(id: id, name: name, curve: Curve([.init(start, Safety.slowest), .init(max(full, start + 5), 20_000)]))
-  }
+  /// Fast enough to stay cool, silent at first: Cesar can't hear 2200 RPM.
+  public static let mrCool = Preset(id: "mrCool", name: "Mr. Cool", curve: Curve([.init(45, 1700), .init(52, 2200), .init(60, 3200), .init(70, 20_000)]))
+  public static let max = Preset(id: "max", name: "Shake It to the Max", curve: Curve([.init(0, 20_000)]))
+  public static let letItBurn = Preset(id: "letItBurn", name: "Let It Burn", curve: nil)
+  /// The whole choice. There are no custom presets, on purpose.
+  public static let all = [mrCool, max, letItBurn]
 }

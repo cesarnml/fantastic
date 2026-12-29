@@ -11,7 +11,6 @@ import ServiceManagement
   private(set) var fanLevel = Level.normal
   private(set) var batteryLevel = Level.normal
   private var misses = 0
-  private(set) var custom: [Preset] { didSet { store(custom, "custom") } }
   private(set) var selectedID: String { didSet { UserDefaults.standard.set(selectedID, forKey: "preset") } }
   var chipLevels: Levels { didSet { store(chipLevels, "chipLevels"); grade() } }
   var fanLevels: Levels { didSet { store(fanLevels, "fanLevels"); grade() } }
@@ -21,16 +20,14 @@ import ServiceManagement
   @ObservationIgnored private lazy var hardware = Hardware()
   @ObservationIgnored private var timer: Timer?
 
-  var presets: [Preset] { Preset.builtIn + custom }
-  var selected: Preset { presets.first { $0.id == selectedID } ?? .quiet }
+  var selected: Preset { Preset.all.first { $0.id == selectedID } ?? .mrCool }
   /// macOS allows the helper, but it hasn't answered several times in a row.
   var helperIsSilent: Bool { selected.curve != nil && access == .ready && misses >= 3 }
   /// The chosen preset needs the helper, and macOS hasn't allowed it yet.
   var needsHelper: Bool { selected.curve != nil && access != .ready }
 
   init() {
-    custom = Self.load("custom") ?? []
-    selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.quiet.id
+    selectedID = UserDefaults.standard.string(forKey: "preset") ?? Preset.mrCool.id
     chipLevels = Self.load("chipLevels") ?? .chip
     fanLevels = Self.load("fanLevels") ?? .fan
     link.onStatus = { [weak self] in self?.receive($0) }
@@ -47,16 +44,6 @@ import ServiceManagement
   func select(_ preset: Preset) {
     selectedID = preset.id
     apply()
-  }
-
-  func save(_ preset: Preset) {
-    if let i = custom.firstIndex(where: { $0.id == preset.id }) { custom[i] = preset } else { custom.append(preset) }
-    select(preset)
-  }
-
-  func delete(_ preset: Preset) {
-    custom.removeAll { $0.id == preset.id }
-    if selectedID == preset.id { select(.quiet) }
   }
 
   func allowHelper() {

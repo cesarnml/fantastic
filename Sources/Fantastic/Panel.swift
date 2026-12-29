@@ -4,26 +4,21 @@ import SwiftUI
 struct Panel: View {
   @Environment(Model.self) private var model
   let openSettings: () -> Void
-  @State private var editing: Preset?
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      if let editing {
-        PresetEditor(preset: editing, isNew: !model.custom.contains { $0.id == editing.id }) { self.editing = nil }
-      } else {
-        readings
-        if model.needsHelper { permission } else if model.helperIsSilent { silent } else if let text = problem { Text(text).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
-        Divider()
-        presets
-        Divider()
-        HStack {
-          Button("Settings…", action: openSettings)
-          Spacer()
-          Button("Quit") { NSApp.terminate(nil) }
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(.secondary)
+      readings
+      if model.needsHelper { permission } else if model.helperIsSilent { silent } else if let text = problem { Text(text).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
+      Divider()
+      presets
+      Divider()
+      HStack {
+        Button("Settings…", action: openSettings)
+        Spacer()
+        Button("Quit") { NSApp.terminate(nil) }
       }
+      .buttonStyle(.plain)
+      .foregroundStyle(.secondary)
     }
     .padding(16)
     .frame(width: 290)
@@ -93,41 +88,33 @@ struct Panel: View {
 
   private var presets: some View {
     VStack(alignment: .leading, spacing: 2) {
-      ForEach(model.presets) { preset in
-        PresetRow(preset: preset, isOn: preset.id == model.selected.id, isCustom: model.custom.contains { $0.id == preset.id },
-                  select: { model.select(preset) }, edit: { editing = preset })
+      ForEach(Preset.all) { preset in
+        PresetRow(preset: preset, isOn: preset.id == model.selected.id) { model.select(preset) }
       }
-      Button { editing = .custom(name: "", start: 50, full: 75) } label: { Label("New preset", systemImage: "plus") }
-        .buttonStyle(.plain).foregroundStyle(.secondary).font(.callout).padding(.top, 6).padding(.leading, 6)
     }
   }
 }
 
 private struct PresetRow: View {
   let preset: Preset
-  let isOn, isCustom: Bool
-  let select, edit: () -> Void
+  let isOn: Bool
+  let select: () -> Void
   @State private var hover = false
 
   var body: some View {
-    HStack(spacing: 8) {
-      Button(action: select) {
-        HStack(spacing: 8) {
-          Image(systemName: isOn ? "checkmark.circle.fill" : "circle").foregroundStyle(isOn ? Color.accentColor : .secondary)
-          VStack(alignment: .leading, spacing: 1) {
-            Text(preset.name)
-            Text(preset.summary).font(.caption).foregroundStyle(.secondary)
-          }
-          Spacer(minLength: 0)
+    Button(action: select) {
+      HStack(spacing: 8) {
+        Image(systemName: isOn ? "checkmark.circle.fill" : "circle").foregroundStyle(isOn ? Color.accentColor : .secondary)
+        VStack(alignment: .leading, spacing: 1) {
+          Text(preset.name)
+          Text(preset.summary).font(.caption).foregroundStyle(.secondary)
         }
-        .contentShape(Rectangle())
+        Spacer(minLength: 0)
       }
-      .buttonStyle(.plain)
-      .accessibilityAddTraits(isOn ? .isSelected : [])
-      if isCustom {
-        Button("Edit", systemImage: "slider.horizontal.3", action: edit).labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(.secondary)
-      }
+      .contentShape(Rectangle())
     }
+    .buttonStyle(.plain)
+    .accessibilityAddTraits(isOn ? .isSelected : [])
     .padding(.horizontal, 6).padding(.vertical, 5)
     .background(hover ? AnyShapeStyle(.quaternary.opacity(0.5)) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 7))
     .onHover { hover = $0 }
@@ -137,60 +124,9 @@ private struct PresetRow: View {
 extension Preset {
   var summary: String {
     switch id {
-    case "apple": return "macOS runs the fans"
-    case "quiet": return "Quiet unless the Mac gets very hot"
-    case "coolLap": return "Cooler and louder. Full speed at 70°"
-    case "fullBlast": return "As fast as they go. Loud."
-    default: return "Starts at \(Int(curve?.points.first?.temperature ?? 0))°, full speed at \(Int(curve?.points.last?.temperature ?? 0))°"
-    }
-  }
-}
-
-private struct PresetEditor: View {
-  @Environment(Model.self) private var model
-  let preset: Preset
-  let isNew: Bool
-  let done: () -> Void
-  @State private var name: String
-  @State private var start: Double
-  @State private var full: Double
-
-  init(preset: Preset, isNew: Bool, done: @escaping () -> Void) {
-    self.preset = preset
-    self.isNew = isNew
-    self.done = done
-    _name = State(initialValue: preset.name)
-    _start = State(initialValue: preset.curve?.points.first?.temperature ?? 50)
-    _full = State(initialValue: preset.curve?.points.last?.temperature ?? 75)
-  }
-
-  private var trimmed: String { name.trimmingCharacters(in: .whitespaces) }
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 14) {
-      Text(isNew ? "New preset" : "Edit preset").font(.headline)
-      TextField("Name", text: $name).textFieldStyle(.roundedBorder)
-      slider("Start the fans at", $start, 35...80)
-      slider("Full speed at", $full, 45...90)
-      HStack {
-        if !isNew { Button("Delete", role: .destructive) { model.delete(preset); done() } }
-        Spacer()
-        Button("Cancel", action: done).keyboardShortcut(.cancelAction)
-        Button("Save") {
-          model.save(.custom(id: preset.id, name: trimmed, start: start, full: full))
-          done()
-        }
-        .keyboardShortcut(.defaultAction).disabled(trimmed.isEmpty)
-      }
-    }
-    .onChange(of: start) { if full < start + 5 { full = start + 5 } }
-    .onChange(of: full) { if start > full - 5 { start = full - 5 } }
-  }
-
-  private func slider(_ title: String, _ value: Binding<Double>, _ range: ClosedRange<Double>) -> some View {
-    VStack(alignment: .leading, spacing: 2) {
-      HStack { Text(title); Spacer(); Text("\(Int(value.wrappedValue))°C").monospacedDigit() }.font(.callout)
-      Slider(value: Binding(get: { value.wrappedValue }, set: { value.wrappedValue = $0.rounded() }), in: range).accessibilityLabel(title)
+    case "max": "Full speed, all the time. Loud."
+    case "letItBurn": "Apple's way: quiet first, cool later."
+    default: "Starts early. Full power at 70°."
     }
   }
 }
