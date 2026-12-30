@@ -65,9 +65,19 @@ From `tools/probe/fantest.sh`, one run at about 21 W with the fans asleep:
 
 So handing the fans back regularly to see what Apple wants is out: they would stop and restart each time.
 
+### Sleep
+
+From the system log of four sleeps on 2026-12-29 and 30 with Fantastic running, one of them overnight with the lid closed:
+
+- **The fans go back to macOS before the Mac sleeps.** The helper answered each sleep notice in 0.55 to 0.69 s. It waits for macOS to have held the fans for at least 0.3 s, and a failed hand-back would take about 12 s.
+- **Background wake-ups overnight didn't involve the helper.** It logged no power response between closing the lid at 22:37 and opening it at 5:53.
+- **The helper takes the fans again after waking.** It did so 12 s after the 12:34 wake, and both fans then ran within about 12 RPM of the target.
+
+This is from logs and from readings after waking. Nobody recorded the fan speeds during the sleep itself.
+
 ## Not tested yet
 
-Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, sleep and crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
+Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
 
 ## What published research says
 
