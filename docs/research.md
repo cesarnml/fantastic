@@ -84,7 +84,7 @@ This is from logs and from readings after waking. Nobody recorded the fan speeds
 - **The battery went from 29.2 to 38.5°C.** It had stayed near 29.5°C for the 45 minutes before, at a similar or higher total power with the lid open.
 - **`pmset displaysleepnow` turns the screen off even while Amphetamine holds it on.** `PDBR` went from 16.6 to 0.05 W, and Amphetamine still kept the Mac awake.
 
-So since 1.2.0 the app turns the screen off when the lid closes. How much cooler that keeps the Mac isn't measured yet.
+So since 1.2.0 the app turns the screen off when the lid closes. In one real lid close, with Amphetamine on, the screen went off 3 s after the lid shut and stayed off for the 73 s until it opened. The Mac stayed awake. How much cooler that keeps the Mac over a longer time isn't measured yet.
 
 ### Helper crash
 
