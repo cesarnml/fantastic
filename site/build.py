@@ -184,7 +184,7 @@ brew install --cask fantastic</code><button type="button" class="copy">Copy</but
 </html>
 '''
 
-TOC = [("start", "Get started"), ("modes", "The three modes"), ("menubar", "What the menu bar shows"), ("shortcuts", "Keyboard shortcuts"), ("raycast", "Raycast"), ("links", "Links for scripts"), ("colors", "Colors"), ("fans", "How Fantastic runs the fans"), ("updates", "Updates"), ("privacy", "Permissions and privacy"), ("help", "If something’s off"), ("remove", "Remove Fantastic")]
+TOC = [("start", "Get started"), ("modes", "The three modes"), ("menubar", "What the menu bar shows"), ("shortcuts", "Keyboard shortcuts"), ("raycast", "Raycast"), ("links", "Links for scripts"), ("colors", "Colors"), ("fans", "How Fantastic runs the fans"), ("lid", "When you close the lid"), ("updates", "Updates"), ("privacy", "Permissions and privacy"), ("help", "If something’s off"), ("remove", "Remove Fantastic")]
 DOCS = head("How to use Fantastic", "Install Fantastic, pick a mode, and switch with shortcuts or Raycast.", "/docs") + f'''
 <header class="hero small"><div class="wrap">
   {nav(True)}
@@ -245,6 +245,9 @@ open -g fantastic://burn</code></pre></section>
 <li>If another app starts running the fans, Fantastic lets go and tells you.</li>
 </ul>
 <p>The measurements behind the modes are in <a href="{GH}/blob/main/docs/research.md">my notes</a>.</p></section>
+<section id="lid"><h2>When you close the lid</h2>
+<p>An app like Amphetamine can keep your Mac awake with the lid closed, and the screen can stay on too, which makes heat. Fantastic turns the screen off a few seconds after you close the lid. Your Mac stays awake.</p>
+<p>With another screen connected, Fantastic leaves your screens alone. If you want the screen to stay on, untick Turn the screen off when the lid closes in Settings.</p></section>
 <section id="updates"><h2>Updates</h2>
 <p>Fantastic looks for a new version once a day. When there is one, its panel shows an Install button. You can look any time with Check now in Settings, and turn the daily check off there too.</p></section>
 <section id="privacy"><h2>Permissions and privacy</h2>

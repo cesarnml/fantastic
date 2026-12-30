@@ -27,6 +27,10 @@ Then open Fantastic, click **Open Login Items** and turn on Fantastic. macOS ask
 
 You need a Mac with Apple silicon, fans, and macOS 14 or later. I've tested Fantastic on a 16-inch MacBook Pro with M1 Pro. [Tell me how it goes on yours](https://github.com/cesarnml/fantastic/issues).
 
+## Close the lid, and the screen goes off
+
+An app like Amphetamine can keep your Mac awake with the lid closed, and the screen can stay on too. Mine did, and the battery went from 29°C to 38°C in 28 minutes. Fantastic turns the screen off, and your Mac stays awake. With another screen connected, Fantastic leaves your screens alone. You can turn this off in Settings.
+
 ## Switch modes from any app
 
 - `⌃⌥⌘F`: Mr. Fantastic

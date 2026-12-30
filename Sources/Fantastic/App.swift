@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   private let model = Model()
   private let shortcuts = Shortcuts()
   private let updates = Updates()
+  private let lid = Lid()
   private let message = Message()
   private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   private let popover = NSPopover()
@@ -39,6 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
     shortcuts.update()
     updates.start()
+    lid.start()
     if model.needsHelper { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.toggle() } }  // once the menu bar has placed the icon
   }
 
@@ -94,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   private func openSettings() {
     popover.performClose(nil)
     if settings == nil {
-      let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView().environment(model).environment(shortcuts).environment(updates)))
+      let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView().environment(model).environment(shortcuts).environment(updates).environment(lid)))
       w.title = "Fantastic Settings"
       w.styleMask = [.titled, .closable]
       w.isReleasedWhenClosed = false

@@ -39,7 +39,7 @@
   <div class="dhead"><h1>How to use Fantastic</h1><p>Turn on fan control, then pick a mode. That’s most of it. Here’s the rest.</p></div>
 </div></header>
 <main class="docs"><div class="wrap">
-<nav class="toc" aria-label="On this page"><a href="#start">Get started</a><a href="#modes">The three modes</a><a href="#menubar">What the menu bar shows</a><a href="#shortcuts">Keyboard shortcuts</a><a href="#raycast">Raycast</a><a href="#links">Links for scripts</a><a href="#colors">Colors</a><a href="#fans">How Fantastic runs the fans</a><a href="#updates">Updates</a><a href="#privacy">Permissions and privacy</a><a href="#help">If something’s off</a><a href="#remove">Remove Fantastic</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Get started</a><a href="#modes">The three modes</a><a href="#menubar">What the menu bar shows</a><a href="#shortcuts">Keyboard shortcuts</a><a href="#raycast">Raycast</a><a href="#links">Links for scripts</a><a href="#colors">Colors</a><a href="#fans">How Fantastic runs the fans</a><a href="#lid">When you close the lid</a><a href="#updates">Updates</a><a href="#privacy">Permissions and privacy</a><a href="#help">If something’s off</a><a href="#remove">Remove Fantastic</a></nav>
 <article>
 <section id="start"><h2>Get started</h2>
 <p>You need a Mac with Apple silicon, fans, and macOS 14 or later. The MacBook Air has no fans.</p>
@@ -93,6 +93,9 @@ open -g fantastic://burn</code></pre></section>
 <li>If another app starts running the fans, Fantastic lets go and tells you.</li>
 </ul>
 <p>The measurements behind the modes are in <a href="https://github.com/cesarnml/fantastic/blob/main/docs/research.md">my notes</a>.</p></section>
+<section id="lid"><h2>When you close the lid</h2>
+<p>An app like Amphetamine can keep your Mac awake with the lid closed, and the screen can stay on too, which makes heat. Fantastic turns the screen off a few seconds after you close the lid. Your Mac stays awake.</p>
+<p>With another screen connected, Fantastic leaves your screens alone. If you want the screen to stay on, untick Turn the screen off when the lid closes in Settings.</p></section>
 <section id="updates"><h2>Updates</h2>
 <p>Fantastic looks for a new version once a day. When there is one, its panel shows an Install button. You can look any time with Check now in Settings, and turn the daily check off there too.</p></section>
 <section id="privacy"><h2>Permissions and privacy</h2>

@@ -195,14 +195,20 @@ struct SettingsView: View {
   @Environment(Model.self) private var model
   @Environment(Shortcuts.self) private var shortcuts
   @Environment(Updates.self) private var updates
+  @Environment(Lid.self) private var lid
 
   var body: some View {
     @Bindable var model = model
+    @Bindable var lid = lid
     @Bindable var shortcuts = shortcuts
     @Bindable var updates = updates
     Form {
       Section { About() }
       Toggle("Open at login", isOn: $model.opensAtLogin)
+      Toggle(isOn: $lid.turnsScreenOff) {
+        Text("Turn the screen off when the lid closes")
+        Text("For when an app like Amphetamine keeps your Mac awake. Your Mac stays awake.")
+      }
       Section("Keyboard shortcuts") {
         Toggle("Switch modes from any app", isOn: $shortcuts.enabled)
         ForEach(Preset.all) { ShortcutField(preset: $0, shortcuts: shortcuts) }.disabled(!shortcuts.enabled)

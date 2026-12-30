@@ -75,6 +75,17 @@ From the system log of four sleeps on 2026-12-29 and 30 with Fantastic running, 
 
 This is from logs and from readings after waking. Nobody recorded the fan speeds during the sleep itself.
 
+### Lid closed, Mac kept awake
+
+2026-12-30, from macOS's own power log, on battery. Amphetamine kept the Mac and its screen awake, and Vivid had the screen at about 1600 nits. The lid was shut from 21:48 to 22:16.
+
+- **Fantastic held the fans the whole time**, at 2050 to 2500 RPM, following the chip.
+- **The screen stayed lit under the lid.** The `PDBR` sensor, which follows the backlight, read about 19 W of the Mac's 25 W near the end. The CPU and GPU took about 3 W.
+- **The battery went from 29.2 to 38.5°C.** It had stayed near 29.5°C for the 45 minutes before, at a similar or higher total power with the lid open.
+- **`pmset displaysleepnow` turns the screen off even while Amphetamine holds it on.** `PDBR` went from 16.6 to 0.05 W, and Amphetamine still kept the Mac awake.
+
+So since 1.2.0 the app turns the screen off when the lid closes. How much cooler that keeps the Mac isn't measured yet.
+
 ### Helper crash
 
 One run on 2026-12-30: the helper was force-quit with `kill -9` while it held both fans at about 3,100 RPM and the app stayed open. Times count from the crash.
