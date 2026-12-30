@@ -75,9 +75,18 @@ From the system log of four sleeps on 2026-12-29 and 30 with Fantastic running, 
 
 This is from logs and from readings after waking. Nobody recorded the fan speeds during the sleep itself.
 
+### Helper crash
+
+One run on 2026-12-30: the helper was force-quit with `kill -9` while it held both fans at about 3,100 RPM and the app stayed open. Times count from the crash.
+
+- **macOS started the helper again almost at once, and it gave the fans back within about 0.5 s.**
+- **macOS then stopped both fans**, which read 0 RPM by 1.4 s.
+- **The helper took the fans again at about 12.5 s**, without the app being reopened. About 10 s of that is our own rule that the chip must stay warm for 10 s first.
+- **The fans started turning at about 25 s** and were up to speed by about 29 s, so they stood still for about 24 s. Part of that is the slow restart described above.
+
 ## Not tested yet
 
-Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, crash recovery, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
+Whether Apple's wish stays visible in some other key, Apple's speeds above 89°C or under longer loads, battery temperature with and without a boost, fan power, and the highest speed Cesar can't hear.
 
 ## What published research says
 
